@@ -1,0 +1,57 @@
+format = """
+[░▒▓](#665c54)\
+[ nix ](bg:#665c54 fg:#282828)\
+[](bg:#d79921 fg:#665c54)\
+$directory\
+[](fg:#d79921 bg:#3c3836)\
+$git_branch\
+$git_status\
+[](fg:#3c3836 bg:#282828)\
+$nix_shell\
+$python\
+$rust\
+[](fg:#282828 bg:#1d2021)\
+$time\
+[ ](fg:#1d2021)\
+\n$character"""
+
+[directory]
+style = "fg:#282828 bg:#d79921"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = ".../"
+
+[directory.substitutions]
+"Documents" = "Docs "
+"Downloads" = "Down "
+"Repos" = "Git "
+
+[git_branch]
+symbol = "git:"
+style = "bg:#3c3836"
+format = '[[ $symbol$branch ](fg:#b8bb26 bg:#3c3836)]($style)'
+
+[git_status]
+style = "bg:#3c3836"
+format = '[[($all_status$ahead_behind )](fg:#b8bb26 bg:#3c3836)]($style)'
+
+[nix_shell]
+symbol = "nix:"
+style = "bg:#282828"
+format = '[[ $symbol$name ](fg:#83a598 bg:#282828)]($style)'
+
+[python]
+symbol = "py:"
+style = "bg:#282828"
+format = '[[ $symbol($version)( \($virtualenv\)) ](fg:#fabd2f bg:#282828)]($style)'
+
+[rust]
+symbol = "rs:"
+style = "bg:#282828"
+format = '[[ $symbol($version) ](fg:#fe8019 bg:#282828)]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:#1d2021"
+format = '[[ $time ](fg:#ebdbb2 bg:#1d2021)]($style)'
